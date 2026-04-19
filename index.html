@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Đề thi THPT Quốc Gia - Địa lí</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f5f5f5;
+    line-height:1.6;
+}
+.container{
+    width:85%;
+    margin:auto;
+    background:white;
+    padding:20px;
+}
+.timer{
+    position:fixed;
+    top:10px;
+    right:20px;
+    background:red;
+    color:white;
+    padding:10px;
+    font-weight:bold;
+}
+h2{text-align:center}
+h3{background:#eee;padding:5px}
+.question{margin-bottom:15px}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid black;padding:5px;text-align:center}
+</style>
+
+</head>
+
+<body>
+
+<div class="timer" id="timer">60:00</div>
+
+<div class="container">
+
+<h2>ĐỀ THI THPT QUỐC GIA - ĐỊA LÍ</h2>
+
+<h3>PHẦN I. TRẮC NGHIỆM</h3>
+
+<!-- AUTO RENDER 25 CÂU -->
+<div id="quiz"></div>
+
+<h3>PHẦN II. ĐÚNG / SAI</h3>
+
+<p><b>Câu 1:</b> Trung du và miền núi phía Bắc phát triển thủy điện từ những năm 60 của thế kỉ XX...</p>
+
+<label><input type="radio" name="ds1"> a) Đúng</label>
+<label><input type="radio" name="ds1"> Sai</label><br>
+
+<label><input type="radio" name="ds2"> b) Đúng</label>
+<label><input type="radio" name="ds2"> Sai</label><br>
+
+<label><input type="radio" name="ds3"> c) Đúng</label>
+<label><input type="radio" name="ds3"> Sai</label><br>
+
+<label><input type="radio" name="ds4"> d) Đúng</label>
+<label><input type="radio" name="ds4"> Sai</label>
+
+<h3>PHẦN III. TRẢ LỜI NGẮN</h3>
+
+<p>Câu 1:</p><input type="text"><br>
+<p>Câu 2:</p><input type="text"><br>
+<p>Câu 3:</p><input type="text"><br>
+<p>Câu 4:</p><input type="text"><br>
+<p>Câu 5:</p><input type="text"><br>
+<p>Câu 6:</p><input type="text"><br>
+
+<h3>BẢNG SỐ LIỆU</h3>
+
+<table>
+<tr><th>Năm</th><th>2015</th><th>2020</th><th>2024</th></tr>
+<tr><td>Khai thác</td><td>921,7</td><td>1164,8</td><td>1249,3</td></tr>
+<tr><td>Nuôi trồng</td><td>117,4</td><td>138,4</td><td>165,9</td></tr>
+</table>
+
+<br><br>
+<button onclick="submitQuiz()">Nộp bài</button>
+
+</div>
+
+<script>
+
+// FULL 25 CÂU (GIỮ NGUYÊN NỘI DUNG)
+const questions = [
+"Tuyến đường nào sau đây được coi là “xương sống” của hệ thống giao thông đường ô tô ở nước ta ?",
+"Ngành giao thông vận tải nào sau đây ở nước ta có tốc độ phát triển và hiện đại hóa nhanh?",
+"Loại hình giao thông nào sau đây ở nước ta phát triển nhanh cả về số lượng và chất lượng?",
+"Loại hình giao thông nào sau đây ở nước ta ứng dụng công nghệ vận tải tiên tiến?",
+"Đặc điểm nào sau đây đúng với mạng lưới giao thông đường bộ ở nước ta hiện nay?",
+"Tuyến đường xương sống của hệ thống giao thông đường bộ ở nước ta là",
+"Nhận định nào sau đây đúng với tình hình phát triển ngành giao thông vận tải ở nước ta hiện nay?",
+"Thị trường nhập khẩu của nước ta chủ yếu",
+"Nhóm tài nguyên du lịch nhân văn không có loại nào sau đây?",
+"Nội thương của nước ta hiện nay",
+"Địa điểm nào sau đây thuộc nhóm du lịch nhân văn?",
+"Để ổn định giá và nâng cao chất lượng hàng hoá, hoạt động nội thương...",
+"Nhận định nào sau đây không đúng với du lịch?",
+"Các địa điểm nào sau đây thuận lợi phát triển du lịch nghỉ dưỡng?",
+"Đối với đời sống xã hội, ngành dịch vụ có vai trò nào sau đây?",
+"Các địa điểm nào sau đây thuận lợi phát triển du lịch chăm sóc sức khỏe?",
+"Đối với môi trường, ngành dịch vụ có vai trò nào sau đây?",
+"Hiện nay tỉnh nào giáp Trung Quốc?",
+"Phát triển thủy điện dựa vào?",
+"Hiện nay vùng này",
+"Ý nghĩa cây công nghiệp?",
+"Khó khăn chăn nuôi?",
+"Ý nghĩa khai thác thế mạnh?",
+"Giải pháp cây công nghiệp?",
+"Điều kiện chăn nuôi?"
+];
+
+const options = [
+["Quốc lộ 1","Hà Nội – Lào Cai","Đông - Tây","HCM"],
+["Biển","Sắt","Hàng không","Ô tô"],
+["Sắt","Ô tô","Biển","HK"],
+["Sắt","Ô tô","Ô tô","Biển"],
+["Phủ kín","Đông Tây","Chưa đầu mối","HCM"],
+["QL18","QL1","QL14","HCM"],
+["Sắt cao","Thủy đều","Biển đứng đầu","HK"],
+["Công nghệ cao","Dệt may","Nhiều TP","Hàng thô"],
+["Di tích","Bãi biển","Lễ hội","Làng nghề"],
+["Đa dạng","Miền núi","Đồng đều","Nhà nước"],
+["Hạ Long","Hội An","Ba Bể","Phong Nha"],
+["Đa dạng","Thu hút","Siêu thị","Chợ"],
+["Mũi nhọn","Đa dạng","Chủ yếu TP","Vùng DL"],
+["Sa Pa","Kim Bội","Bà Nà","Đà Lạt"],
+["SX","Xóa đói","Đổi mới","Bảo vệ"],
+["Đà Lạt","Kim Bội","Bà Nà","Sa Pa"],
+["SX","Xóa đói","Đổi mới","Bảo vệ"],
+["Điện Biên","Lai Châu","Cao Bằng","Lạng Sơn"],
+["Khí hậu","Đất","Sông dốc","Chính sách"],
+["Giáp Lào","Giáp Hồng","Không biển","Giáp TQ"],
+["Phân bố","Gắn CN","Tăng NS","Xuất khẩu"],
+["Thị trường","Dịch bệnh","Thức ăn","Trình độ"],
+["Cơ cấu","Xuất khẩu","Vị thế","Thu hút"],
+["Mở rộng","Tăng diện tích","Chuyên môn","Liên kết"],
+["Chế biến","Chính sách","Đồng cỏ","Đầu tư"]
+];
+
+function load(){
+let html="";
+questions.forEach((q,i)=>{
+html+=`<div class="question">
+<b>Câu ${i+1}:</b> ${q}<br>`;
+options[i].forEach((op,j)=>{
+html+=`<label><input type="radio" name="q${i}"> ${String.fromCharCode(65+j)}. ${op}</label><br>`;
+});
+html+=`</div>`;
+});
+document.getElementById("quiz").innerHTML=html;
+}
+
+function submitQuiz(){
+alert("Đã nộp bài!");
+}
+
+function timer(t){
+setInterval(()=>{
+let m=parseInt(t/60);
+let s=parseInt(t%60);
+document.getElementById("timer").innerHTML=
+m+":"+(s<10?"0":"")+s;
+t--;
+},1000);
+}
+
+load();
+timer(3600);
+
+</script>
+
+</body>
+</html>
